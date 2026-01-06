@@ -1,0 +1,79 @@
+Thực thể và thuộc tính chính
+User
+
+	user_id (PK)
+
+	name, email, password, role (customer / organizer / admin)
+
+Event
+
+	event_id (PK)
+
+	title, description, location, start_time, end_time
+	
+	organizer_id (FK → User)
+
+TicketType
+
+	ticket_type_id (PK)
+
+	ticket_name (VIP, Regular…), price, max_quantity
+
+	event_id (FK → Event)
+
+Booking
+
+	booking_id (PK)
+
+	booking_date, total_amount, status (pending, paid, canceled)
+
+	user_id (FK → User)
+
+BookingDetail
+
+	booking_detail_id (PK)
+
+	quantity, unit_price
+
+	booking_id (FK → Booking)
+
+	ticket_type_id (FK → TicketType)
+
+Payment
+
+	payment_id (PK)
+
+	method (momo, visa, vnpay), payment_date, status
+	
+	booking_id (FK → Booking)
+
+Voucher
+
+	voucher_id (PK)
+
+	discount_value, expiry_date
+
+	user_id (FK → User, có thể NULL nếu áp dụng toàn hệ thống)
+
+Attendance (bảng trung gian cho quan hệ n–n giữa User và Event)
+
+	attendance_id (PK)
+
+	user_id (FK → User)
+
+	event_id (FK → Event)
+
+Mối quan hệ
+User – Event: một User (Organizer) có thể tạo nhiều Event, một Event chỉ do một Organizer tạo (1-n).
+
+Event – TicketType: một Event có nhiều loại vé, một loại vé chỉ thuộc về một Event (1-n).
+
+User – Booking: một Customer có thể tạo nhiều Booking, một Booking chỉ thuộc về một Customer (1-n).
+
+Booking – BookingDetail – TicketType: một Booking có nhiều chi tiết vé, mỗi chi tiết gắn với một loại vé cụ thể (1-n).
+
+Booking – Payment: một Booking có đúng một Payment, một Payment chỉ gắn với một Booking (1-1).
+
+Booking – Voucher: một Booking có thể sử dụng một Voucher, một Voucher có thể được nhiều Booking dùng (1-n).
+
+User – Event (Attendance): một User có thể tham gia nhiều Event, một Event có nhiều User tham gia → quan hệ n–n, giải quyết bằng bảng Attendance.
